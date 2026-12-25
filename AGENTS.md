@@ -21,6 +21,6 @@ This is a manually maintained project summary. Use Git history for code changes.
 - D1 physically filled. P05-D2 at 180 appears consistent with the new photo, ID pending confirmation.
 - A9 remains open. The rejected darker piece beside it appears to be P20-A6, ID pending confirmation.
   The Dec 25 photo is center.png in the parent project folder. Keep the original Dec 23
-  Chat-Scans/center.png for Scan.three. Photo-based A9 trials are P22-D2 clockwise 90
-  and P01-B5 at 180. Rankings vary with scale. No replacement confirmed.
+  Chat-Scans/center.png for Scan.three. Chris ruled out P22-D2, P01-B5, P01-D4
+  and P01-A4. The circled A9 suggests opposing horizontal tabs. Check whether P03 exists.
 - T03 bridging remains unresolved. No loose-scan connector was confirmed.
