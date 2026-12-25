@@ -23,7 +23,7 @@ This is a manually maintained project summary. Use Git history for code changes.
   The Dec 25 photo is center.png in the parent project folder. Keep the original Dec 23
   Chat-Scans/center.png for Scan.three. Chris ruled out P22-D2, P01-B5, P01-D4
   and P01-A4. The circled A9 suggests opposing horizontal tabs. P03 is now included.
-- T03 bridging remains unresolved. No loose-scan connector was confirmed.
+- T03 is now physically connected through I12.
 
 ## P03 import and A9 search, December 25
 
@@ -40,16 +40,19 @@ Chris confirmed the fit. Both four-edge regressions passed.
 
 ## Session close, December 25
 
-Chris prefers session-end updates to this file. Start next time with his ideas.
-The aim is to extend the lower right toward T03. The December 25 photo predates
-the latest placements. Do not treat those filled positions as open.
+Chris prefers session-end updates. Latest photo is ../our-progress.png. Its left edge
+is cropped, so use ../our-center.png for the rest of the center. The physical fit
+supersedes the earlier tentative T03 overlay. T03 is rotated 180 degrees from its scan.
 
-- A1 fit after the P20-A1 at 180 suggestion. H12 remains open after P02-E5 at 0 failed.
-- I11 and K9 both fit with P18-E4 and P05-D3 respectively, each at 90 degrees.
-- J11 fit. P20-D3 at 0 was first choice, P22-D2 at 0 second. Verify which before
-  depending on the piece ID for K11 or J12.
-- K10 remains open. P15-E3 at 270 was first choice and P04-B6 at 0 second.
-  Chris reported no fit, without specifying whether both were tried.
-  Its north neighbor is K9 and its west neighbor is J10 (P26-D5).
-- K11 currently has J11 to its west. Filling K10 would give K11 a second constraint.
-- Two-edge searches were run interactively. The committed Scan.three targets A9 and D1.
+- 153 connected pieces, excluding the separate border and loose pieces.
+  Center before bridge = 137. Rows 1-4 have 13 each, 5-8 have 12 each,
+  rows 9-12 have 11, 10, 9, 7 respectively before adding I12 and T03.
+  Add I12 and 15 T03 pieces. Combined rows 12-14 now have 13, 7, 3 pieces.
+- A1 fit after P20-A1 at 180. I11 and K9 fit with P18-E4 and P05-D3 at 90 each.
+- Confirmed I12 = P04-C2 at 270 clockwise. Two stars near the bottom.
+  It connects I11 above to T03-G2 below. The east and west sides are sockets.
+- H12 is now a three-sided search with H11, G12 and I12. P02-E5 at 0 failed.
+- J11 is OPEN. Chris corrected the earlier report. P20-D3 did not fit.
+  J12 now has three neighbors, I12, T03-E3 and T03-F2. No J11 constraint.
+- K10 remains open after the previous trial. P15-E3 was first choice and P04-B6
+  second. K11 is also open. The two-edge searches were run interactively.
