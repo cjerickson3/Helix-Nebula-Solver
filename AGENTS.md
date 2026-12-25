@@ -18,6 +18,9 @@ This is a manually maintained project summary. Use Git history for code changes.
 - A9 has sockets north and south and a tab east. P24-A5 disagrees with the photo.
   Use the assembled scan for the south side. The east neighbor is P24-A4.
 - D1 has tabs east and west and a socket south. North is unconstrained.
-- Pending physical tests for A9 are P20-A6 at 90 degrees and P01-A4 at 0.
-  For D1 try P05-D2 at 180 and P04-A3 at 0. These combine the scan and neighbor rankings.
+- D1 physically filled. P05-D2 at 180 appears consistent with the new photo, ID pending confirmation.
+- A9 remains open. The rejected darker piece beside it appears to be P20-A6, ID pending confirmation.
+  The Dec 25 photo is center.png in the parent project folder. Keep the original Dec 23
+  Chat-Scans/center.png for Scan.three. Photo-based A9 trials are P22-D2 clockwise 90
+  and P01-B5 at 180. Rankings vary with scale. No replacement confirmed.
 - T03 bridging remains unresolved. No loose-scan connector was confirmed.
