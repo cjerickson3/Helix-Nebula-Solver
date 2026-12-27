@@ -27,7 +27,7 @@ This is a manually maintained project summary. Use Git history for code changes.
 
 ## P03 import and A9 search, December 25
 
-The experimental database has 832 pieces on 28 sheets. Git ignores the SQLite file.
+After P03 the experimental database had 832 records on 28 sheets. Git ignores the SQLite file.
 To rebuild from the original 803-piece archive in a fresh checkout, first copy the
 original database to the local resources directory, then run from the checkout
 
@@ -38,7 +38,7 @@ P03-A3 at 0 degrees ranked first for A9 by whole opening fit (7.51 px RMS),
 fourth by two archived neighbors, and first on P03 by artwork correlation.
 Chris confirmed the fit. Both four-edge regressions passed.
 
-## Session close, December 25
+## Earlier checkpoint, December 25 (before the H through N placements)
 
 Chris prefers session-end updates. Latest photo is ../our-progress.png. Its left edge
 is cropped, so use ../our-center.png for the rest of the center. The physical fit
@@ -56,3 +56,52 @@ supersedes the earlier tentative T03 overlay. T03 is rotated 180 degrees from it
   J12 now has three neighbors, I12, T03-E3 and T03-F2. No J11 constraint.
 - K10 remains open after the previous trial. P15-E3 was first choice and P04-B6
   second. K11 is also open. The two-edge searches were run interactively.
+
+## Session close, December 25, 2026
+
+This supersedes the earlier open-slot notes. The 153 count and our-progress.png
+predate these additions. Do not use 153 as the current physical count.
+
+- H12 and J12 both fit. Chris confirmed P02-E5 worked after all. I11 is
+  P05-A2 (corrects the earlier note). K9 and K10 both fit, as did L9 through L11.
+  Keep J11 open pending physical confirmation. P20-D3 failed there.
+- M11 remains open. Chris identified four tabs and a distinctive blue streak
+  through the middle. Set it aside for now. No verified match or confirmed loss.
+- Working placements below use clockwise degrees from the A scan. N6 corrects
+  the earlier M7 suggestion. Use the final M8 placement, not the dark near-fit.
+
+| Slot | Piece | Degrees |
+| --- | --- | --- |
+| M7 | P02-D2 | 0 |
+| M8 | P13-E4 | 0 |
+| M9 | P02-C4 | 270 |
+| M10 | P20-C2 | 270 |
+| N6 | P13-C2 | 180 |
+| N7 | P20-C5 | 180 |
+| N8 | T01-A5 | 180 |
+| N9 | P20-D1 | 270 |
+| N10 | P15-A4 | 0 |
+
+### Database and regression
+
+After the P03 rebuild step above, import T01 into the experimental copy only.
+Skip this step if T01 is present.
+
+    uv run --no-sync python -m Scan.pipeline T01 "$root\Nebula_Eye\T01a.tiff" "$root\Nebula_Eye\T01b.tiff" --db $db
+
+Both passes paired 30/30. SQLite integrity check passed. 862 records on 29 sheets.
+T02 already has all 30 records. Its rows 1-3 correspond to the assembled T03
+block by color matching and Chris's account. Avoid suggesting them again.
+Keep rows 4-6 eligible. Record counts include duplicate scans.
+N8 ranked first at 180 degrees using N7 above, M8 left and N9 below.
+Use this as a three-edge regression. Dave's blue highlights helped identify N10.
+
+### Proposed next session
+
+Explore a bridge from the center to the top border, then expand sideways.
+Chris estimates 4-5 missing rows. Verify the gap and column alignment first
+using the top border stars and center landmarks in ../Daves progress.png and
+our photos. Choose a short route with distinctive stars and multiple known
+edges. In dark areas prioritize tab/socket patterns, edge profiles and
+agreement across adjoining pieces. Use faint stars to distinguish near-fits.
+Treat the photo as a guide until Chris confirms each physical fit.
