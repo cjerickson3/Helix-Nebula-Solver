@@ -152,5 +152,29 @@ and update subsequent input paths accordingly. The source scans must be locally 
     uv run --no-sync python -m Scan.opening_study ../geometry-236 ../opening-862/cache ../opening-862/results
     uv run --no-sync python -m Scan.opening_control ../geometry-236 ../opening-862
 
-Next comparison uses outline RMS, neck and shoulders together on the same 1,370
-openings. Keep rank rules experimental and independent of production scoring policy.
+## Checkpoint before physical shortlist implementation
+
+The paired benchmark reproduced the previous RMS and geometry rankings for the same
+1,370 openings. Source modules and reports use the earlier center coordinates. Run
+from this checkout with the same uv environment and new output folders when rerunning.
+
+    uv run --no-sync python -m Scan.opening_fusion ../geometry-236 ../opening-862 ../fusion-1370
+    uv run --no-sync python -m Scan.opening_supplement ../geometry-236 ../opening-862 ../supplement-1370
+
+Worst-rank, median-rank and rank-product fusion of smooth outline RMS with neck and
+shoulder measurements from either contour did not improve pooled top-five recall.
+RMS alone retained 849/1,370. Preserve those first five distinct records. For a second
+tier, take turns from the next RMS, smooth product and fine product lists, skipping
+already-listed records. Rank rotations jointly across sides before collapsing to IDs.
+
+| Sides | Cases | RMS misses after five | Recovered by five extras | Recovered by RMS 6-10 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 472 | 330 | 55 | 55 |
+| 2 | 579 | 145 | 38 | 31 |
+| 3 | 319 | 46 | 13 | 10 |
+
+Five extras recovered 106/521 misses compared with 96 by extending RMS. Net gains were
++9 primary, +4 reverse and -3 seam. No significant advantage after multiple testing.
+The list strategy was selected on these data. Results count inventory IDs, including
+duplicate scans, and do not guarantee the correct rotation or a physical fit.
+No production scoring weights, database changes or coordinate shifts were made.
