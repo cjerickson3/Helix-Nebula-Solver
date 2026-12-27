@@ -178,3 +178,47 @@ Five extras recovered 106/521 misses compared with 96 by extending RMS. Net gain
 The list strategy was selected on these data. Results count inventory IDs, including
 duplicate scans, and do not guarantee the correct rotation or a physical fit.
 No production scoring weights, database changes or coordinate shifts were made.
+
+## Experimental checkpoint — inventory audit and combined elimination
+
+Resume on experiment/rectangular-edges. No scoring weights, live filters, database
+writes or coordinate changes. Physical shortlist instructions are in docs/physical.md.
+The original solver stays untouched. Generated geometry and scans stay local.
+
+- Scan.join_audit reproduced and repaired P24-D3 and P25-F4. Scan.inventory_audit
+  matched both passes for 862 records. Reviewed 65 deviations of at least 24 px,
+  accepted 35 total including those two. Mean agreement error 4.57 to 3.07 px.
+  The backing-relative mask can shift ordinary boundaries. Keep the reviewed list.
+- Local snapshot ../inventory-audit-862/geometry contains BOTH complete 862-record
+  bundles and audit.csv. Never overlay the old 717-record cache on this snapshot.
+  Rebuild with uv run --no-sync python -m Scan.inventory_audit into a fresh
+  ../inventory-audit-862-reproduction using local scans and the original study inputs.
+  Run uv run --no-sync python -m Scan.combined ../inventory-audit-862
+  with the snapshot root (or reproduction root) and a fresh combined output directory.
+- All-feature max200 retained IDs but lost four correct rotations in seam cases.
+  All involve P24-F1 south against P24-F2 north. Local-only P28 pass A overlay in
+  docs/p24-f1-f2.png shows no clear new segmentation failure. Fine depths from
+  the corner chord are 171.85 and 73.97 px. Bias-adjusted difference 72.49 px
+  exceeds seam limit 68.69 but passes reverse 82.20. The shoulders curve away
+  from the two chords in opposite directions. As a diagnostic only, subtract
+  the mean of median signed heights within 10 px of projected positions 100
+  and 340 px from the first corner, with south positive. Local depths then
+  approximate 130 and 119 px. No geometry edits. Test a local shoulder baseline
+  on all joins next session before considering any policy change.
+- Scan.combined requires the same rotation to pass length and both shoulder
+  tests on every known side. At 110% of each calibration maximum, 0 lost IDs
+  and 0 lost rotations across 682 primary, 564 reverse and 124 seam openings.
+  Calibration uses 103, 122 and 149 joins respectively, excluding validation
+  pieces per opening. Openings and threshold CSVs matched the prior audit byte for byte.
+
+| Known sides | Openings | Incorrect records removed / eligible | Rotations removed |
+|---|---:|---:|---:|
+| 1 | 472 | 35,283 / 401,932 | 143,888 |
+| 2 | 579 | 87,112 / 365,271 | 167,698 |
+| 3 | 319 | 41,751 / 130,906 | 71,070 |
+| Total | 1,370 | 164,146 / 898,109 | 382,656 / 1,585,562 |
+
+Length alone removed 160,882, shoulders alone 103,999. Combined gain over length
+is 3,264 records and 7,575 rotations. At 100% the combination loses 13 IDs and
+25 rotations. Repeated openings share pieces and the threshold has been explored
+on this dataset. Confirm on independent joins before deployment.

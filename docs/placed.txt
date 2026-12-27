@@ -1,0 +1,17 @@
+# Additional placed records from AGENTS.md. One ID per line.
+# P23-P26, T03 and T02 rows 1-3 are already excluded in live mode.
+P14-C3
+P04-C5
+P03-A3
+P05-A2
+P04-C2
+P02-E5
+P02-D2
+P13-E4
+P02-C4
+P20-C2
+P13-C2
+P20-C5
+T01-A5
+P20-D1
+P15-A4
