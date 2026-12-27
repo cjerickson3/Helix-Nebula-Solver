@@ -105,3 +105,52 @@ our photos. Choose a short route with distinctive stars and multiple known
 edges. In dark areas prioritize tab/socket patterns, edge profiles and
 agreement across adjoining pieces. Use faint stars to distinguish near-fits.
 Treat the photo as a guide until Chris confirms each physical fit.
+
+## Geometry checkpoint before testing three-way combinations
+
+Use the combined center coordinates and A-scan rotations until the physical border origin
+is confirmed. The experimental inventory contains 862 records including duplicate scans.
+SQLite and scoring policy are unchanged. The proposed add_scoring.sql has not been run.
+Keep all generated caches and reports outside Git. The pre-geometry-experiments tag
+points to 7cfdf5d. Database copies and hashes are in ../backups/pre-geometry-20261227-152352.
+
+- Frozen benchmark from rectangular.block.csv and rectangular.joins.csv includes 216
+  rankable center joins and 20 T03 joins. Twelve unrankable adjacencies are excluded.
+- A partial P25-A4 detection took A3's partner. The experimental recovery uses reciprocal
+  nearest matches for A1, A3, B1, B2, B3, D1 and F1 and checks their archived provenance.
+  The corrections live only in the exported contours. T02 pass B requires a 180 degree
+  image rotation before standard pairing. All 862 smooth and fine outlines are available.
+- Smooth corners anchor both outlines. The fine outline uses 2048 samples and sigma 2.
+  Area and endpoint offsets improved slightly on fine outlines. Width compensation
+  reduced dimensional error without consistent discrimination gains. Neck position from
+  both corners and calibrated shoulder samples provided complementary evidence.
+- Single-edge joint median rank was 2 on the regional pools. Whole-opening searches
+  use the 862 records, exclude shown neighbors and require compatible topology and
+  one rotation across all known sides. Ties share credit. Top-k is record identification.
+  The orientation-aware metrics also require the correct rotation.
+- Primary calibration uses 103 P23/P24 joins, testing P25/P26 and T03. Reverse uses 122
+  calibration joins. The opening seam fold excludes columns E through H from center
+  calibration, leaving 149 joins. Multiple openings share targets. Use spatial blocks
+  for uncertainty and report pooled results descriptively.
+
+| Known sides | Cases | Smooth outline top 1 / 5 | Smooth neck + shoulders | Fine neck + shoulders |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 472 | 10.6% / 30.1% | 6.1% / 18.9% | 5.0% / 16.9% |
+| 2 | 579 | 48.4% / 75.0% | 29.2% / 56.5% | 27.5% / 50.4% |
+| 3 | 319 | 71.5% / 85.6% | 53.6% / 79.0% | 48.4% / 72.4% |
+
+Reproduction from the experimental checkout after the environment setup above.
+These commands show the existing report paths. Choose fresh output directories on reruns
+and update subsequent input paths accordingly. The source scans must be locally available.
+
+    uv run --no-sync python -m Scan.validate_geometry "$root\Nebula_Eye" ../geometry-236
+    uv run --no-sync python -m Scan.width_study ../geometry-236 ../widths-236/complete
+    uv run --no-sync python -m Scan.width_offsets ../widths-236/complete/primary ../width-offsets-236
+    uv run --no-sync python -m Scan.relationships ../geometry-236 ../width-offsets-236/joins.csv ../relationships-236
+    uv run --no-sync python -m Scan.joint_geometry ../relationships-236 ../joint-236
+    uv run --no-sync python -m Scan.opening_cache ../opening-862/cache
+    uv run --no-sync python -m Scan.opening_study ../geometry-236 ../opening-862/cache ../opening-862/results
+    uv run --no-sync python -m Scan.opening_control ../geometry-236 ../opening-862
+
+Next comparison uses outline RMS, neck and shoulders together on the same 1,370
+openings. Keep rank rules experimental and independent of production scoring policy.
