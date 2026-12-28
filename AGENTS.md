@@ -3,6 +3,75 @@
 Work on experiment/rectangular-edges. Keep the original Solver checkout and database intact.
 This is a manually maintained project summary. Use Git history for code changes.
 
+## Resume here — midpoint geometry and 388 top-five misses
+
+Paused after diagnostics. Keep the working coordinates, measured geometry and
+scoring policy separate. No scoring weights changed. These results supersede
+older benchmark counts only. The physical shortlist and databases have not
+been updated with these experiments. Preserve the P24 identity corrections below.
+
+### Next investigation
+
+1. Inspect P25-B3 against P25-A3, P25-B2, P25-B4 and P25-C3. These four joins
+   supplied the largest true-edge error in 24 multi-side misses. Also inspect
+   P24-D3/D4 (one-side ranks 683 and 481) and P24-C3/C4 (7 multi-side misses).
+   Overlay both passes, fine and smooth outlines, corners, necks and shoulders
+   before deciding on a rescan. No extraction defect has been confirmed here.
+2. Test smaller supplementary lists for three known sides. Preserve the first
+   five and verify rotations. Study single-side discrimination separately.
+   Keep the same splits and avoid tuning weights.
+
+### Experimental baseline
+
+Scan/hybrid236.py and midpoint862.py led to five-fiducial registration and
+local midpoint extraction across 862 records. Scan/resolution1370.py,
+virtual1370.py and confidence862.py tested sampling and ambiguous corners
+(including T01-C2). The broad review changes 124 corners on 116 pieces.
+Using review geometry for ranking and filtering gave 967 top-five hits.
+Keep the original midpoint fine RMS (2,048 contour points, 64 samples per
+edge) for ranking. Use review geometry only for elimination by length, fine
+neck and head widths at 1.10, 1.25 and 1.50 times their calibration maxima
+after bias correction. These are experimental cutoffs.
+
+236 known joins. Primary, reverse and seam use 103/122/149 calibration joins
+and 682/564/124 validation openings respectively. Each case excludes target
+and neighbors from calibration. Openings share pieces and the splits have been
+reused. Confirm on independent joins before deployment.
+
+| Known sides | Openings | Original RMS top 5 | Filtered top 5 | Misses | Recovered by subsets |
+|---|---:|---:|---:|---:|---:|
+| 1 | 472 | 200 | 200 | 272 | — |
+| 2 | 579 | 493 | 494 | 85 | 27 |
+| 3 | 319 | 287 | 288 | 31 | 26 |
+| Total | 1,370 | 980 | 982 | 388 | 53 |
+
+Strict filtering removed 248,992/898,065 wrong IDs and 568,389/1,585,477
+poses across openings. All correct poses survived. First place rose from
+710 to 711 and correctly oriented top-five hits from 946 to 948. Bypassing
+topology disagreements (P21-E4 and T01-C2) removed 247,904 wrong IDs with
+the same aggregate success. Prefer testing this conservative option.
+
+### Failure analysis and local files
+
+388 strict misses across 130 targets, median rank 24. Only 32 preferred
+a wrong rotation. Flagged corners showed no higher miss rate by side count.
+62 single-side misses fit at least as well as the calibration median.
+63/85 two-side and 31/31 three-side misses had a true edge above the
+fold's 90th percentile for error. This is diagnostic, not a rejection rule.
+
+Union the top five from each opening with one side omitted, excluding IDs
+already in the full top five. This added 8.2/9.1 IDs on average for two/three
+sides and recovered 27/26 misses versus 29/11 by extending RMS equally per
+case. Three-side coverage reached 314/319 IDs. Rotation remains unverified.
+
+Read ../combined-1370/summary.csv and ../misses-subsets/{summary,misses,joins,all}.csv.
+The earlier ../misses-1370 run lacks subset list sizes. Local scripts are
+uncommitted at pause. From this checkout use fresh output directories.
+The diagnostic reads ../combined-1370/openings.csv as its reference.
+
+    uv run --no-sync python -m Scan.combined1370 ../resolution-1370 ../confidence-862 ../combined-repeat
+    uv run --no-sync python -m Scan.misses1370 ../resolution-1370 ../confidence-862 ../misses-repeat
+
 ## Current correction — P24 identities and two-pass test
 
 This supersedes earlier F1/E2 diagnostics, the old overlay, shortlist counts and
