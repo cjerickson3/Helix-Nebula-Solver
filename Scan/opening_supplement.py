@@ -122,5 +122,5 @@ if __name__=='__main__':
     args=parser.parse_args()
     rows,lists=[],[]
     run(args.source,args.folder,observer=lambda *v:collect(rows,lists,*v))
-    assert len(rows)==1370 and sum(r['rms']>0 for r in rows)==521
+    assert len(rows)==1370 and sum(r['rms']>0 for r in rows)==506
     report(rows,lists,args.out)

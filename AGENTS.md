@@ -3,6 +3,34 @@
 Work on experiment/rectangular-edges. Keep the original Solver checkout and database intact.
 This is a manually maintained project summary. Use Git history for code changes.
 
+## Current correction — P24 identities and two-pass test
+
+This supersedes earlier F1/E2 diagnostics, the old overlay, shortlist counts and
+zero-loss length/shoulder claims below. All 21 P27/P28 database replacements
+were checked against original P23–P26 artwork and both replacement passes.
+Only P24-F1 and P24-E2 were exchanged. F1 is now piece 954 (P28 indices 5,11),
+E2 is 953 (4,17). Keep the reviewed mask repair with the three-star piece E2.
+The experimental database, three working contour bundles and audit.csv are
+corrected. Original solver untouched. Pre-change backups are under
+../backups/pre-identity-20261227-205827. Historical reports predate this swap.
+Use ../identity-corrected/combined, refreshed ../opening-862/results and
+../supplement-1370. The 1,370 physical lists passed (506 RMS top-five misses).
+All-feature max200 lost zero IDs/poses. Length plus shoulders max110 lost
+7 IDs and 14 poses. Do not deploy that cutoff. No scoring weights changed.
+
+Run uv run --no-sync python -m Scan.two_pass44 ../two-pass-new with a fresh
+output folder. Scan/landmarks44.npz holds fixed rigid artwork registrations
+and guided seam traces from assembled P28 and T03 (24 + 20 joins).
+The experimental marks path uses four corners and the fifth off-center dot.
+Art uses independent interior registration. Colors and geometry in the working
+inventory remain unchanged by this test. Positive gap means the outlines fall short.
+Results in ../identity-corrected/two-pass/methods44plus.csv are diagnostic only.
+Mean absolute offset in pixels, equal weight per join, excluding 20 px at ends:
+contour ICP 5.69, five marks with directional selection 9.68, five marks with
+local midpoint and averaging 5.33, artwork with local midpoint and averaging
+4.92 (improved 43/44 vs ICP). The last method needs independent validation.
+The comparison uses standard channel masks, not the reviewed repair list.
+
 ## Reproduce from PowerShell in this checkout
 
     $root = "$HOME\Documents\puzzles\Helix_Nebula"
