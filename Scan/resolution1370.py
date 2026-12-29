@@ -69,7 +69,7 @@ def contours(n,sigma):
             flags.append((l,DIR[d],*w.values()))
     return arcs,np.array(values).reshape(-1,4,2),flags
 
-def costs(arcs,n):
+def costs(arcs,n,folds=folds,cases=cases):
     xy=np.stack([g.resample_open(p,n) for p in arcs]).reshape(-1,4,n,2)
     mat=xy.reshape(-1,2*n)
     sq=(mat*mat).sum(1)

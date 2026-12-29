@@ -3,12 +3,93 @@
 Work on experiment/rectangular-edges. Keep the original Solver checkout and database intact.
 This is a manually maintained project summary. Use Git history for code changes.
 
-## Resume here — midpoint geometry and 388 top-five misses
+## Current baseline after P24 alignment
+
+Use Scan/aligned_reference.py and Scan/aligned_joins.csv for corrected studies.
+The older rectangular CSVs, geometry_study.reference and physical CLI remain
+historical. No changes to databases, weights or physical placements. The new
+study checks the corrected CSV against the assembly graph at startup.
+Keep the existing working coordinates and original scan IDs.
+
+    uv run --no-sync python -m Scan.aligned_study ../resolution-1370 ../confidence-862 ../aligned-study
+
+Use a fresh output folder for a repeat. The inputs are the existing local
+native contour cache and confidence reports. See ../aligned-study/grid.csv,
+P24-grid.png, changes.csv, training.csv, folds.csv, limits.csv, joins.csv
+(directed), openings.csv and summary.csv. The scan IDs in top lists carry
+absolute clockwise degrees from scan A. Do not apply corrections twice.
+
+P24 rows 1-3 and 6-7 align normally. Row 4 occupies B9 through F9. A10 is
+P24-B5 turned 270 degrees clockwise and B10 is P24-A5 at zero. The other
+row 5 pieces retain their columns. Retain the four prior turns. The P24
+boundaries have six joins to P23 and seven to P26. The original reference
+population excludes later physical finds, so gaps do not imply open slots.
+20 joins added, 7 removed, 249 total
+including 20 unchanged T03 joins. Both P24-D3/C4 and P24-E3/D4 are vertical.
+The former D3/D4 pairing was false. Historical findings below are superseded.
+
+Same split rules, recalibrated. Primary 114 training joins / 688 cases,
+reverse 123 / 671, seam 151 / 154. Disjoint calibration and validation IDs
+per fold. 1513 openings from 145 reference pieces against 862 records.
+Fine RMS first 894, top five 1197. Both filters first 896, top five 1201,
+1200 correct rotations. P24-C5 north only has the wrong best rotation.
+Strict removed 365391/985367 wrong IDs and 803593/1734050 poses with zero
+truth losses. Bypass removed 364164 wrong IDs and 802182 poses. One shortlist
+had only two survivors. Keep a full RMS fallback for independent physical
+tests. Three sides 372/372 top five, two sides 610/643, one side 219/498.
+Reused joins limit generalization. Next step is opt-in physical integration.
+
+## Earlier orientation audit and return to physical solving
+
+Use Scan/orientation236.py for the corrected experiment. The older counts below
+predate these corrections. Working grid unchanged. Clockwise from scan A,
+P25-B3, P25-C5 and P25-D2 each turn 180 degrees, P23-A3 turns 90 degrees.
+Only apply these once. They are in the experimental edge mapping, not SQLite
+or the physical CLI. Returned top lists already use absolute scan A degrees.
+
+    uv run --no-sync python -m Scan.orientation236 ../resolution-1370 ../confidence-862 ../orientation-final
+
+Choose a new output folder for reruns. The 236 joins have 145 participating
+IDs. All 16 rotation combinations were evaluated per join with topology checks.
+The per-piece test holds neighbors fixed. The four corrections affect 13 joins.
+Compare resources/inspection/P25-assembled.jpg and Assembled-Nebula.png
+(rotated clockwise). Approximate photo centers in the JPEG are B3 (719,185),
+A3 (138,177). In the clockwise assembly at quarter resolution C5 is near
+(1110,575) and D2 near (1224,207). C5 and D2 here are P25. Also checked
+31 artwork transforms from landmarks44.npz for P28 and T03. No claim of
+complete photo coverage. P24-C5 stayed unchanged, one of two joins improves
+but the assembly favors the original orientation.
+
+Same 103/122/149 training joins, 682/564/124 validation cases. Recalibrated.
+In ../orientation-final/summary.csv fine RMS gives 766 first, 1046 top five
+with correct orientation (207/472, 526/579, 313/319). Subset lists add
+13 two-side and 3 three-side hits. Reused joins and repeated openings limit
+generalization. No scoring weights. Both hard filters lose 10 correct IDs
+and 11 poses, all P24-D3/D4. Do not deploy these exclusions. The circled P24 photo resolves
+the apparent D4 identity discrepancy. The old comparison used C4 for D4.
+Row 4 starts one column to the right of row 3 in the assembly. Keep scan IDs.
+From upper to lower the evidence supports B3/A4, C3/B4, D3/C4, E3/D4,
+F3/E4 (reverse bias RMS 9.03, 14.21, 9.23, 9.87, 11.52 px).
+C4/D4 horizontal measures 7.12. The reference includes false vertical pairs
+A3/A4, C3/C4 and D3/D4. The 11 rejections involve that last false pair.
+See resources/inspection/P24-row-alignment.png. These findings are recorded
+only. Reconcile adjacent rows, working placement records and opening definitions
+before rerunning. Treat the 236/1370 results as historical pending correction.
+
+Next step is an opt-in fine RMS physical list with placed IDs excluded and
+absolute scan A rotation, tested against known fits. Start with three sides,
+then two. Use subsets as backup. No further broad studies required first.
+
+## Earlier session — midpoint geometry and 388 top-five misses
 
 Paused after diagnostics. Keep the working coordinates, measured geometry and
 scoring policy separate. No scoring weights changed. These results supersede
 older benchmark counts only. The physical shortlist and databases have not
 been updated with these experiments. Preserve the P24 identity corrections below.
+
+Chris supplied an [assembled P25 reference photo](resources/inspection/P25-assembled.jpg).
+He believes it includes all questionable P25 pieces. Verify P25-B3 and its four
+neighbors against the artwork before assigning IDs or recording joins.
 
 ### Next investigation
 

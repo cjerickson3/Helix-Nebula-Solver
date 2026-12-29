@@ -5,7 +5,9 @@ import numpy as np
 from Scan import virtual1370 as v, resolution1370 as res, elimination as el
 
 
-def experiment(inspect=None):
+def experiment(inspect=None, corrected=False, study=None):
+    if corrected and inspect is None:
+        raise ValueError('Use Scan.orientation236 for corrected reporting')
     index = v.index
     selected = {l:set() for l in v.labels}
     for r in v.read(v.dest/'corners.csv'):
@@ -20,19 +22,26 @@ def experiment(inspect=None):
             d = next(d for d in range(4) if res.fixed[l,d][0] == ids[i])
             broad[index[l],d] = k == 'TAB'
             records[l,d] = k, vals
-    assert len(records) == 3448 and len(v.cases) == 1370
-    cal = {f:el.calibrate(records,v.pairs,f,[]) for f in v.folds}
+    assert len(records) == 3448
+    if study is None:
+        cases, folds = v.cases, v.folds
+        cal = {f:el.calibrate(records,v.pairs,f,[]) for f in folds}
+    else:
+        assert corrected
+        cases, folds, pairs, log = study
+        cal = {f:el.calibrate(records,pairs,f,log,{v.labels[i] for i in ids})
+               for f,(_,ids) in folds.items()}
     vec = np.stack([records[l,d][1][[0,25,26]] for l in v.labels for d in range(4)]).reshape(-1,4,3)
     arcs, _, _ = res.contours(2048,2)
-    cache = res.costs(arcs,64)
-    prior = v.read(res.dest/'fine2048-ranks.csv')
-    gates = [r for r in v.read(v.dest/'review/gates.csv') if r['test']=='combined']
+    cache = res.costs(arcs,64,folds,cases)
+    prior = None if corrected else v.read(res.dest/'fine2048-ranks.csv')
+    gates = None if corrected else [r for r in v.read(v.dest/'review/gates.csv') if r['test']=='combined']
     rows = []
-    for ci,(l,ds,ms,f) in enumerate(v.cases):
+    for ci,(l,ds,ms,f) in enumerate(cases):
         t = index[l]
         train,bias,limits = cal[f]
         assert train.isdisjoint([l,*ms])
-        assert set(v.folds[f][1]).isdisjoint([t,*map(index.get,ms)])
+        assert set(folds[f][1]).isdisjoint([t,*map(index.get,ms)])
         cut = limits[list(el.LEVELS).index('max'),[0,9,10]] * [1.1,1.25,1.5]
         compatible = np.ones_like(broad)
         passed = np.ones_like(broad)
@@ -44,19 +53,26 @@ def experiment(inspect=None):
             diff = (vec[:,col]-vec[j,e])*(-1 if broad[j,e] else 1)
             passed &= (abs(diff-bias[[0,25,26]])<=cut+1e-9).all(2)
         gate = compatible & passed
-        g = gates[ci]
-        assert ci == int(g['case']) and gate[t,0]
-        assert compatible.sum()-gate.sum() == int(g['poses_removed'])
-        assert compatible.any(1).sum()-gate.any(1).sum() == int(g['wrong_removed'])
+        if not corrected:
+            g = gates[ci]
+            assert ci == int(g["case"]) and gate[t,0]
+        if not corrected: assert compatible.sum()-gate.sum() == int(g['poses_removed'])
+        if not corrected: assert compatible.any(1).sum()-gate.any(1).sum() == int(g['wrong_removed'])
         # Full reference matrix for paired comparisons. Only mask scores, never refit.
         score = sum(cache[f,d,index[m]] for d,m in zip(ds,ms))
         score[list(map(index.get,ms))] = np.inf
         valid = np.isfinite(score)
         base = v.credit(score,t,0)
-        p = prior[ci]
-        assert (l,f,ci,64)==(p['label'],p['fold'],int(p['case']),int(p['samples']))
-        assert all(float(p[key])==base[key] for key in ('rank','top1','top5','orientation'))
+        if not corrected:
+            p = prior[ci]
+            assert (l,f,ci,64)==(p['label'],p['fold'],int(p['case']),int(p['samples']))
+        if not corrected: assert all(float(p[key])==base[key] for key in ('rank','top1','top5','orientation'))
+        if corrected:
+            inspect(ci,'fine',score,cache,selected)
         for mode,keep in [('strict',valid & gate),('bypass',valid & (~compatible | passed))]:
+            if corrected:
+                inspect(ci,mode,np.where(keep,score,np.inf),cache,selected)
+                continue
             assert keep[t,0]
             result = v.credit(np.where(keep,score,np.inf),t,0)
             if inspect is not None:

@@ -59,7 +59,7 @@ def residual(delta):
     return np.concatenate(chunks,axis=-1)
 
 
-def calibrate(records,pairs,fold,log):
+def calibrate(records,pairs,fold,log,training_labels=None):
     def train(l):
         if fold=='seam':
             return l[0]=='T' or position(l)[0] not in (4,5,6,7)
@@ -67,14 +67,20 @@ def calibrate(records,pairs,fold,log):
     diffs=[]
     labels=set()
     for (l,d),(m,e) in pairs:
-        if not train(l) or not train(m):
+        if training_labels is not None:
+            if l not in training_labels or m not in training_labels:
+                continue
+        elif not train(l) or not train(m):
             continue
         k,a=records[l,DIR.index(d)]
         t,b=records[m,DIR.index(e)]
         assert k!=t
         diffs.append((a-b)*(1 if k=='TAB' else -1))
         labels.update([l,m])
-    assert len(diffs)==dict(primary=103,reverse=122,seam=149)[fold]
+    if training_labels is None:
+        assert len(diffs)==dict(primary=103,reverse=122,seam=149)[fold]
+    else:
+        assert labels==training_labels
     bias=np.median(diffs,axis=0)
     err=residual(np.array(diffs)-bias)
     limits=np.stack([np.quantile(err,q,axis=0,method='inverted_cdf') if q<1
